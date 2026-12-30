@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/* -------------------------------------------------------------------------- */
+/*  Mineral Palette — mirrored in src/monolith/palette.ts                     */
+/* -------------------------------------------------------------------------- */
+@theme {
+  --color-void-950: #06080d;
+  --color-void-900: #0d1320;
+  --color-basalt-900: #111622;
+  --color-titanium-400: #9aa7b8;
+  --color-glacier-100: #d6ecf8;
+  --color-champagne-300: #e5c48b;
+  --color-frost-200: #e2e8f0;
+  --color-frost-400: #94a3b8;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-void-950);
+  color: var(--color-frost-200);
+}
+
+.monolith {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-void-950);
+  /* The whole viewport is the scroll surface: wheel and swipes scrub the arc. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.monolith :focus-visible {
+  outline: 2px solid var(--color-champagne-300);
+  outline-offset: 2px;
+}
+
+.monolith__veil,
+.monolith__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.monolith__veil {
+  background: radial-gradient(70rem 46rem at 50% 45%, var(--color-void-900), var(--color-void-950) 70%);
+}
+
+.monolith__stage {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out-quart);
+}
+
+.monolith:is([data-phase='enter'], [data-phase='live']) .monolith__stage {
+  opacity: 1;
+}
+
+/* The canvas fades in only once it has rendered its first compiled frames. */
+.monolith__stage > div {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out-quart);
+}
+
+.monolith[data-scene] .monolith__stage > div {
+  opacity: 1;
+}
+
+/* Graceful atmospheric fallback when WebGL is unavailable or slow to boot. */
+.monolith:is([data-fallback], [data-slow]) .monolith__stage {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 54%,
+      color-mix(in oklab, var(--color-champagne-300) 32%, transparent) 55.2%,
+      transparent 56.4%
+    ),
+    radial-gradient(40rem 14rem at 50% 56%, color-mix(in oklab, var(--color-glacier-100) 12%, transparent), transparent 70%),
+    var(--color-void-950);
+}
+
+/* Minimal, text-free chrome: 4-step progress rail + corner sound icon. */
+.monolith__hud {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 2.5rem) 1rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out-quart);
+}
+
+.monolith:is([data-phase='enter'], [data-phase='live']) .monolith__hud {
+  opacity: 1;
+}
+
+.monolith__segments,
+.monolith-sound {
+  pointer-events: auto;
+}
+
+.monolith__segments {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.monolith-seg {
+  display: grid;
+  place-items: center;
+  width: clamp(2rem, 5.5vw, 3.25rem);
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.monolith-seg__track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.14);
+  transition: background-color 0.25s ease;
+}
+
+.monolith-seg:hover .monolith-seg__track {
+  background: rgb(255 255 255 / 0.28);
+}
+
+.monolith-seg__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-frost-200);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.monolith-seg[aria-current] .monolith-seg__fill {
+  background: var(--color-champagne-300);
+}
+
+.monolith-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 999px;
+  color: var(--color-frost-200);
+  background: rgb(6 8 13 / 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.monolith-sound:hover {
+  border-color: color-mix(in oklab, var(--color-champagne-300) 45%, transparent);
+  color: white;
+}
+
+.monolith-sound[aria-pressed='true'] {
+  border-color: color-mix(in oklab, var(--color-champagne-300) 60%, transparent);
+  color: var(--color-champagne-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monolith__stage,
+  .monolith__stage > div,
+  .monolith__hud {
+    transition-duration: 0.2s;
+  }
+}
