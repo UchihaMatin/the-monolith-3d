@@ -2,6 +2,7 @@
 
 An interactive, scroll-driven 3D mineral sculpture in four continuous acts — built with Three.js, React Three Fiber, custom GLSL shaders, and procedural Web Audio.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-the--monolith--3d.vercel.app-e5c48b?style=flat-square&logo=vercel&logoColor=06080d)](https://the-monolith-3d.vercel.app)
 [![React 19.3](https://img.shields.io/badge/React-19.3-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![Three.js 0.186](https://img.shields.io/badge/Three.js-0.186-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![React Three Fiber 9](https://img.shields.io/badge/R3F-9.8-111622?style=flat-square)](https://r3f.docs.pmnd.rs/)
@@ -10,6 +11,8 @@ An interactive, scroll-driven 3D mineral sculpture in four continuous acts — b
 [![Vite 6](https://img.shields.io/badge/Vite-6.3-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-e5c48b?style=flat-square)](./LICENSE)
+
+**Live Demo:** https://the-monolith-3d.vercel.app
 
 Designed as a pure, full-bleed (`100dvh`), text-free WebGL artifact with **zero external 3D models, HDR maps, textures, or audio files** — every bevel, reflection strip, caustic, particle wake, and ambient harmonic is generated procedurally in real time.
 
