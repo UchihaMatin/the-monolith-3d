@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="THE MONOLITH — Interactive 3D Mineral Sculpture">
+  <defs>
+    <radialGradient id="mist" cx="50%" cy="56%" r="58%">
+      <stop offset="0%" stop-color="#131c2e" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#0b101b" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#06080d" stop-opacity="1" />
+    </radialGradient>
+
+    <linearGradient id="horizonLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5c48b" stop-opacity="0" />
+      <stop offset="22%" stop-color="#e5c48b" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#e5c48b" stop-opacity="0.72" />
+      <stop offset="78%" stop-color="#e5c48b" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#e5c48b" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d6ecf8" stop-opacity="0.5" />
+      <stop offset="45%" stop-color="#d6ecf8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#d6ecf8" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="basaltSlab" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d2538" />
+      <stop offset="50%" stop-color="#111622" />
+      <stop offset="100%" stop-color="#0a0e17" />
+    </linearGradient>
+
+    <linearGradient id="titaniumBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#647285" />
+      <stop offset="35%" stop-color="#c3cfdb" />
+      <stop offset="55%" stop-color="#eef1f4" />
+      <stop offset="100%" stop-color="#7c8a9d" />
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#c3cfdb" />
+    </linearGradient>
+
+    <clipPath id="frame">
+      <rect x="0.5" y="0.5" width="1199" height="319" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- Deep void + slate mist -->
+    <rect width="1200" height="320" fill="#06080d" />
+    <rect width="1200" height="320" fill="url(#mist)" />
+
+    <!-- Subtle dawn horizon atmosphere -->
+    <ellipse cx="600" cy="212" rx="440" ry="38" fill="#d6ecf8" opacity="0.045" />
+    <rect x="90" y="212" width="1020" height="1" fill="url(#horizonLine)" />
+
+    <!-- Architectural corner hairlines -->
+    <g stroke="#9aa7b8" stroke-opacity="0.24" stroke-width="1" fill="none">
+      <path d="M 32 48 L 32 32 L 48 32" />
+      <path d="M 1152 32 L 1168 32 L 1168 48" />
+      <path d="M 32 272 L 32 288 L 48 288" />
+      <path d="M 1152 288 L 1168 288 L 1168 272" />
+    </g>
+
+    <!-- Minimal 5-slab Monolith emblem (centered above title) -->
+    <g transform="translate(600, 90)">
+      <ellipse cx="0" cy="0" rx="54" ry="42" fill="url(#coreGlow)" />
+      <!-- Vertical glacier filament behind slabs -->
+      <rect x="-1.2" y="-38" width="2.4" height="76" rx="1.2" fill="#d6ecf8" opacity="0.55" />
+      <!-- Slab 5 (top obsidian) -->
+      <rect x="-24" y="-42" width="48" height="16" rx="2.5" fill="url(#basaltSlab)" stroke="#d6ecf8" stroke-opacity="0.28" stroke-width="0.75" />
+      <!-- Slab 4 (upper brushed titanium) -->
+      <rect x="-27" y="-21" width="54" height="5" rx="1.5" fill="url(#titaniumBand)" />
+      <!-- Slab 3 (center obsidian) -->
+      <rect x="-24" y="-11" width="48" height="18" rx="2.5" fill="url(#basaltSlab)" stroke="#d6ecf8" stroke-opacity="0.32" stroke-width="0.75" />
+      <!-- Slab 2 (lower brushed titanium) -->
+      <rect x="-27" y="12" width="54" height="5" rx="1.5" fill="url(#titaniumBand)" />
+      <!-- Slab 1 (bottom obsidian) -->
+      <rect x="-24" y="22" width="48" height="16" rx="2.5" fill="url(#basaltSlab)" stroke="#e5c48b" stroke-opacity="0.26" stroke-width="0.75" />
+    </g>
+
+    <!-- Main display title -->
+    <text
+      x="600"
+      y="186"
+      text-anchor="middle"
+      fill="url(#titleGrad)"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
+      font-size="44"
+      font-weight="600"
+      letter-spacing="18"
+    >THE MONOLITH</text>
+
+    <!-- Minimal editorial subtitle -->
+    <text
+      x="600"
+      y="246"
+      text-anchor="middle"
+      fill="#9aa7b8"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+      font-size="11.5"
+      font-weight="500"
+      letter-spacing="4.8"
+    >INTERACTIVE 3D MINERAL SCULPTURE · FOUR CONTINUOUS ACTS</text>
+
+    <!-- 4-act micro index indicator -->
+    <g transform="translate(534, 274)">
+      <rect x="0" y="0" width="28" height="2" rx="1" fill="#e5c48b" opacity="0.9" />
+      <rect x="35" y="0" width="28" height="2" rx="1" fill="#eef1f4" opacity="0.4" />
+      <rect x="70" y="0" width="28" height="2" rx="1" fill="#d6ecf8" opacity="0.4" />
+      <rect x="105" y="0" width="28" height="2" rx="1" fill="#9aa7b8" opacity="0.3" />
+    </g>
+  </g>
+
+  <!-- Crisp outer hairline border -->
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" />
+</svg>
